@@ -1,8 +1,8 @@
 
-This is a collection of simple shell scripts intended to aid in the
-maintenance of Slackware systems.  There is no documentation, other
-than comments in the scripts.  There's nothing here that should be
-particularly difficult to understand.
+This is a collection of simple shell and Perl scripts intended to aid
+in the maintenance of Slackware systems.  There is no documentation,
+other than comments in the scripts.  There's nothing here that should
+be particularly difficult to understand.
 
 
 UPGRADE.sh
@@ -63,9 +63,32 @@ slackware_chlog.sh
    under /tmp.  Obviously that can be adjusted as needed.
 
 
+software_monitor.pl
+
+   This script attempts to provide the same functionality on
+   Slackware Linux systems as is provided by the anitya script
+   found at https://github.com/fedora-infra/anitya.  That is
+   to say that it queries the software release database at
+   https://release-monitoring.org/ for the latest versions of
+   the software packages that it is configured to report on (note
+   that this script prioritizes known stable versions of software,
+   rather than nightly builds or development releases; I make no
+   promises that this is either similar to or different from how
+   the anitya script behaves), and compares them to the versions
+   installed on one or more local Slackware Linux systems (assuming
+   that the software is installed using Slackware's usual package
+   installation tools, and thus is recorded in /var/log/packages.
+   See https://slackbuilds.org/ for a collection of software build
+   scripts that will build Slackware-like packages of third-party
+   software).  A report is generated when the local versions are
+   found to be out of date.  The intention is to run this from cron
+   on a weekly or monthly basis (even daily seems likely to be overly
+   frequent), giving the system administrator a reasonable chance of
+   keeping locally installed software upt to date.
+
+
 template.SlackBuild
 
-   Arguably the most useful script, at least to me, in this collection.
    This script is largely based on Slackware's own build scripts, but
    also heavily influenced by many scripts found on the SlackBuilds.Org
    website, as well as build scripts by Eric Hameleers, Fred Emmott,
