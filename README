@@ -101,8 +101,7 @@ template.SlackBuild
 
    Note that this was originally created at a time when I was working
    on porting Slackware linux to a DEC Alpha system (Alphaserver-2100,
-   to be precise https://asap.therockgarden.ca/ has the last update
-   on that project).  I no longer have that system and the port was
+   to be precise).  I no longer have that system and the port was
    never complete, though it did work: I had Slackware-10.0 running
    on my Alphaserver for quite a while.  Most folks won't need support
    for all the architectures listed in template.SlackBuild, of course,
